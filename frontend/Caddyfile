@@ -1,0 +1,30 @@
+https://localhost {
+	tls internal
+	encode zstd gzip
+	root * /srv
+
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+
+	handle /health/ {
+		reverse_proxy backend:8000
+	}
+
+	handle /ready/ {
+		reverse_proxy backend:8000
+	}
+
+	handle /static/* {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		@javascript path /assets/*.js
+		header @javascript Content-Type application/javascript
+		@stylesheet path /assets/*.css
+		header @stylesheet Content-Type text/css
+		try_files {path} /index.html
+		file_server
+	}
+}

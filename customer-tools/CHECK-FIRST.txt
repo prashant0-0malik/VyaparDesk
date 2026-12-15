@@ -1,0 +1,25 @@
+VyaparDesk customer PC compatibility check
+
+This is NOT the application installer. It makes no installation changes.
+
+1. Extract the checker ZIP into a new folder on the customer PC.
+2. Open Check-this-PC.cmd. No administrator password is normally required.
+3. Send the output or a photo back for review. The window stays open.
+
+The launcher bypasses PowerShell execution policy for this one process only.
+It does not change the system execution policy. Only run files received from
+your trusted supplier. No download, database connection, service restart,
+firewall change, configuration read or secret collection is performed.
+
+PASS means that individual inventory check passed, not that installation is safe.
+UNKNOWN means a check was unavailable. REVIEW requires inspection, not deletion.
+Existing PostgreSQL is expected on some PCs and must be left untouched.
+Proposed ports are checked, not reserved. We do not list process command lines.
+Old installations outside the proposed paths may not be detected.
+
+Do not uninstall PostgreSQL, stop another application, change passwords or edit
+release checksums to make the checker pass. No runtime prerequisites are needed
+beyond Windows PowerShell and standard Windows components.
+
+No working customer installer is included. Deployment remains a supervised pilot
+until installation, recovery, upgrade and restart behavior are actually verified.

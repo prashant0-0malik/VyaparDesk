@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-journal
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+frontend/.codex-build-check-*/
+playwright-report/
+test-results/
+frontend/playwright-report/
+frontend/test-results/
+frontend/.tmp-*/
+frontend/.tmp-*
+
+# Local logs, temporary files, and PostgreSQL backup artifacts
+*.log
+*.tmp
+*.dump
+*.backup
+*.sql.gz
+/backups/
+/tmp/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env.local
+
+# Local assistant/design tooling and generated customer release bundles
+/.agents/
+/.codex/
+/.taste-skill/
+/VyaparDesk-*.zip
+/VyaparDesk-*.zip.sha256.txt
+
+# Tooling and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

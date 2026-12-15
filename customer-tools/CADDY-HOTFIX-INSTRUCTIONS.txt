@@ -1,0 +1,16 @@
+VyaparDesk Caddy hotfix for the extracted 20261103c release
+
+This small patch avoids downloading the complete application again. It only adds the corrected root Caddyfile and updates the extracted release integrity manifest. The backend, frontend, database runtime, and business data are not changed.
+
+1. Keep the original ZIP and extracted release folder. Do not run setup from the 20261103c folder again until this patch is applied.
+2. Extract this hotfix ZIP to a separate temporary folder.
+3. Open PowerShell in the hotfix folder and run the command below, replacing the release path if yours differs:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Apply-VyaparDeskCaddyHotfix.ps1 -ReleaseDirectory "C:\Users\Dell\Downloads\VyaparDesk-Local-Win11-20261103c"
+
+4. Confirm it reports that release integrity was verified for 6435 files.
+5. Rename the partial install folders without deleting them. Preserve both folders for diagnosis.
+6. In the original extracted release folder, run Verify-VyaparDeskRelease.ps1, then Setup-VyaparDesk.ps1 as the normal Windows user.
+7. Type INSTALL at the setup prompt, and TRUST at the certificate prompt only if you approve it.
+
+The patch verifies the extracted release before changing it and verifies it again afterward. It does not modify the downloaded ZIP. The hotfix checksum verifies transfer integrity only, not publisher identity.

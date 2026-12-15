@@ -1,0 +1,41 @@
+# Preparation template only. No automatic trust-store or firewall changes.
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+	storage file_system {$VYAPARDESK_CADDY_STORAGE}
+	servers {
+		protocols h1 h2
+	}
+}
+
+https://localhost:8443 {
+	bind 127.0.0.1
+	tls internal
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+	@backend path /api /api/* /admin /admin/* /static /static/* /health /health/* /ready /ready/*
+	handle @backend {
+		reverse_proxy 127.0.0.1:18000 {
+			header_up X-Forwarded-Proto https
+			header_up -Forwarded
+		}
+	}
+	@invalid_method not method GET HEAD
+	handle @invalid_method {
+		respond "Method not allowed" 405
+	}
+	handle /assets/* {
+		root * "{$VYAPARDESK_FRONTEND_ROOT}"
+		file_server
+	}
+	handle {
+		root * "{$VYAPARDESK_FRONTEND_ROOT}"
+		header Cache-Control no-store
+		try_files {path} /index.html
+		file_server
+	}
+}

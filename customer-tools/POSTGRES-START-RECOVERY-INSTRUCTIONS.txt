@@ -1,0 +1,18 @@
+VyaparDesk recovery after PostgreSQL started but setup stopped responding
+
+This small package continues the existing installation. It does not require the full release to be downloaded again and does not reuse the separately installed PostgreSQL service.
+
+On the Dell PC:
+
+1. In the original setup window, press Ctrl+C once. Wait for that setup command to stop and return to a PowerShell prompt. Do not close or stop the PostgreSQL server, and do not delete or rename any VyaparDesk folders.
+2. Extract this small recovery ZIP to a new folder.
+3. Open PowerShell in that folder and run:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Complete-VyaparDeskAfterPgStart.ps1
+
+4. The recovery script checks that the original setup has stopped, PostgreSQL's initialized private cluster is running, the application database and roles are still absent, required ports are free, and no setup settings have already been written. It refuses to overwrite an existing application database.
+5. Complete the shop-owner account prompts. If successful, open https://localhost:8443.
+
+If a safety check stops, leave the files and database in place and report the exact message. Do not rerun setup or reset PostgreSQL. The package retains the existing localhost certificate and only uses the app's private PostgreSQL data directory.
+
+The ZIP SHA-256 verifies transfer integrity only; it does not authenticate the publisher.

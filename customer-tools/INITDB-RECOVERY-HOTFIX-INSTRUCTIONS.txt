@@ -1,0 +1,34 @@
+VyaparDesk initdb recovery hotfix for the verified 20261103c Windows 11 package
+
+This small patch fixes the PostgreSQL bootstrap-password file permissions and resumes the failed setup without discarding the existing local certificate or incomplete-install folders. It is intended only for the exact initdb permission error shown in setup output. It will stop if a database appears initialized or the failure does not match.
+
+On the customer's Windows PC:
+
+1. Keep the full release ZIP and extracted folder. Do not delete or rename the existing VyaparDesk program or data folders.
+2. Extract this hotfix ZIP to its own small folder.
+3. In PowerShell, run the patch script, replacing the release folder path if needed:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Apply-VyaparDeskInitdbRecoveryHotfix.ps1 -ReleaseDirectory "C:\Users\Dell\Downloads\VyaparDesk-Local-Win11-20261103c" -ConfirmConsoleReportedPermissionError
+
+4. Continue only if it reports that release integrity is verified.
+5. If a previous resume attempt stopped with `WriteAllText` access denied for `bootstrap-password.txt`, repair access to that generated file only. In PowerShell, run:
+
+   ```powershell
+   $bootstrapFile = Join-Path $env:LOCALAPPDATA 'VyaparDesk\secrets\bootstrap-password.txt'
+   $userSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+   & icacls.exe $bootstrapFile /inheritance:r /grant:r "*$($userSid):F" '*S-1-5-18:F'
+   if ($LASTEXITCODE -ne 0) { throw 'Could not repair the temporary password file; stop here.' }
+   ```
+
+   This changes permissions on that one setup-generated temporary file. Do not apply it to the whole data folder.
+
+6. Open PowerShell in the extracted release folder and run:
+
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\customer-tools\Setup-VyaparDesk.ps1 -ReleaseDirectory . -ResumeAfterInitdbPermissionFailure -ConfirmConsoleReportedInitdbPermissionFailure
+
+7. Type INSTALL when prompted. The previously trusted localhost certificate and its data are retained. If Windows asks to trust that certificate again, approve only if you still intend to use this local installation.
+8. Complete the shop-owner account prompts. Setup should finish and verify the local app at https://localhost:8443.
+
+The patch does not access or reuse the separately installed PostgreSQL service. It only proceeds if the prior setup log shows the expected password-file permission error and the new private data directory is still empty. If any guard rejects the state, stop and provide the message and protected log file names; do not delete or reset folders.
+
+The SHA-256 checksum for the hotfix ZIP verifies transfer integrity only; it does not authenticate who produced the release.
